@@ -4,6 +4,48 @@ A responsive and animated web application built using **Django**. This project i
 
 ---
 
+<!-- ARCH-OVERVIEW:START -->
+## 🏗️ Architecture at a Glance
+
+### Architecture diagram
+
+```mermaid
+flowchart LR
+    U["Visitor"] --> URL["myproject/urls.py"]
+    URL --> APPURL["myapp/urls.py"]
+    APPURL --> V["myapp/views.py"]
+    V --> T["templates/<br/>HTML5 pages"]
+    T --> ST["static/<br/>CSS · JS · SVG"]
+    ST --> ANIM["GSAP + ScrollMagic<br/>scroll animations · parallax"]
+    V --> DB[("SQLite<br/>db.sqlite3")]
+```
+
+### Basic workflow
+
+1. Django routes the request from the project URLs to the app's view.
+2. The view renders an HTML template.
+3. The browser loads the static CSS and JavaScript.
+4. **GSAP** and **ScrollMagic** play scroll-based animations and parallax effects. The layout is mobile-first.
+
+### Tech stack
+
+| Layer | Technologies |
+|---|---|
+| Backend | Python 3.10+, Django 4 |
+| Frontend | HTML5, CSS3, vanilla JavaScript, GSAP, ScrollMagic |
+| Database | SQLite |
+| Static files | Django `collectstatic` (`staticfiles/`) |
+
+### Algorithms
+
+| Technique | Purpose |
+|---|---|
+| **Scroll-triggered timelines** | Start animations as sections enter the screen |
+| **Parallax offsets** | Move background layers at different speeds |
+
+No machine-learning model is used.
+<!-- ARCH-OVERVIEW:END -->
+
 ## 🚀 Features
 
 - ✨ **Modern UI** with interactive animations  
